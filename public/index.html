@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Node.js Endpoint Explorer</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> TWO-TIER WEB APP</div>
+        <h1>Node.js Endpoint Explorer</h1>
+        <p class="intro">Explore a simple two-tier architecture: this browser UI sends requests to a Node.js server and displays its live responses.</p>
+
+        <div class="architecture" aria-label="Two-tier architecture: browser UI sends HTTP requests to Node.js API">
+          <div class="architecture-tier">
+            <span class="tier-label">TIER 1 · PRESENTATION</span>
+            <strong>Browser UI</strong>
+            <span>This page</span>
+          </div>
+          <div class="architecture-connection" aria-hidden="true">
+            <span>HTTP · JSON</span>
+            <span class="connection-line"></span>
+          </div>
+          <div class="architecture-tier">
+            <span class="tier-label">TIER 2 · APPLICATION</span>
+            <strong>Node.js API</strong>
+            <span>localhost:3000</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="endpoint-section" aria-labelledby="endpoints-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">LIVE API</p>
+            <h2 id="endpoints-title">Try an endpoint</h2>
+          </div>
+          <p class="section-note">Each request calls the server and returns fresh data.</p>
+        </div>
+
+        <div class="endpoint-grid">
+          <article class="endpoint-card" data-endpoint="/health">
+            <div class="card-topline">
+              <span class="method">GET</span>
+              <span class="endpoint-path">/health</span>
+            </div>
+            <h3>Health check</h3>
+            <p class="card-description">Check that the server is running and see its current timestamp.</p>
+            <button class="request-button" type="button">Check health <span aria-hidden="true">→</span></button>
+            <div class="result" aria-live="polite" hidden>
+              <div class="result-meta"></div>
+              <pre><code></code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint-card" data-endpoint="/info">
+            <div class="card-topline">
+              <span class="method">GET</span>
+              <span class="endpoint-path">/info</span>
+            </div>
+            <h3>Server information</h3>
+            <p class="card-description">View Node.js version, platform, process ID, and server start time.</p>
+            <button class="request-button" type="button">Get server info <span aria-hidden="true">→</span></button>
+            <div class="result" aria-live="polite" hidden>
+              <div class="result-meta"></div>
+              <pre><code></code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint-card" data-endpoint="/fast-response">
+            <div class="card-topline">
+              <span class="method">GET</span>
+              <span class="endpoint-path">/fast-response</span>
+            </div>
+            <h3>Fast response</h3>
+            <p class="card-description">Return immediately so you can compare a quick request with a slow one.</p>
+            <button class="request-button" type="button">Send fast request <span aria-hidden="true">→</span></button>
+            <div class="result" aria-live="polite" hidden>
+              <div class="result-meta"></div>
+              <pre><code></code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint-card" data-endpoint="/slow-response">
+            <div class="card-topline">
+              <span class="method">GET</span>
+              <span class="endpoint-path">/slow-response</span>
+            </div>
+            <h3>Slow response</h3>
+            <p class="card-description">Wait two seconds before responding. Notice the request time above the result.</p>
+            <button class="request-button" type="button">Send slow request <span aria-hidden="true">→</span></button>
+            <div class="result" aria-live="polite" hidden>
+              <div class="result-meta"></div>
+              <pre><code></code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint-card endpoint-card-wide" data-endpoint="/dummy-users">
+            <div class="card-topline">
+              <span class="method">GET</span>
+              <span class="endpoint-path">/dummy-users?count=5</span>
+            </div>
+            <h3>Generate dummy users</h3>
+            <p class="card-description">Create fresh sample user data each time. Choose how many users to generate.</p>
+            <form class="users-form">
+              <label for="user-count">Number of users</label>
+              <input id="user-count" name="count" type="number" min="1" max="100" value="5">
+              <button class="request-button" type="submit">Generate users <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="result" aria-live="polite" hidden>
+              <div class="result-meta"></div>
+              <pre><code></code></pre>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span class="footer-status"><span class="status-dot"></span> API playground</span>
+        <span>Frontend → Node.js backend</span>
+      </footer>
+    </main>
+  </body>
+</html>
